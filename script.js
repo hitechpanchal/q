@@ -99,6 +99,58 @@ const filterLinks = () => {
     });
 };
 
+const getFavorites = () => {
+    try { return JSON.parse(localStorage.getItem('q-favorites') || '[]'); }
+    catch (e) { return []; }
+};
+
+const saveFavorites = (list) => {
+    localStorage.setItem('q-favorites', JSON.stringify(list));
+};
+
+const isFavorite = (href) => getFavorites().some((f) => f.href === href);
+
+const renderFavorites = () => {
+    const section = document.getElementById('favorites');
+    const list = document.getElementById('favorites-list');
+    if (!section || !list) return;
+    const favs = getFavorites();
+    list.innerHTML = '';
+    if (favs.length === 0) {
+        section.style.display = 'none';
+        return;
+    }
+    section.style.display = '';
+    favs.forEach((f) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = f.href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = f.label;
+        li.appendChild(a);
+        list.appendChild(li);
+    });
+};
+
+const toggleFavorite = (href, label, btn) => {
+    const favs = getFavorites();
+    const idx = favs.findIndex((f) => f.href === href);
+    if (idx >= 0) {
+        favs.splice(idx, 1);
+        btn.classList.remove('starred');
+        btn.textContent = '\u2606';
+        btn.title = 'Add to favorites';
+    } else {
+        favs.push({ href, label });
+        btn.classList.add('starred');
+        btn.textContent = '\u2605';
+        btn.title = 'Remove from favorites';
+    }
+    saveFavorites(favs);
+    renderFavorites();
+};
+
 // Global Event Listeners
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -109,6 +161,24 @@ if ('serviceWorker' in navigator) {
 window.addEventListener('DOMContentLoaded', () => {
     const theme = normalizeTheme(localStorage.getItem('theme') || 'system');
     setTheme(theme);
+
+    // Add star buttons to every link
+    document.querySelectorAll('.unit a').forEach((a) => {
+        if (a.closest('#favorites')) return;
+        const btn = document.createElement('button');
+        btn.className = 'star-btn' + (isFavorite(a.href) ? ' starred' : '');
+        btn.type = 'button';
+        btn.textContent = isFavorite(a.href) ? '\u2605' : '\u2606';
+        btn.title = isFavorite(a.href) ? 'Remove from favorites' : 'Add to favorites';
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleFavorite(a.href, a.textContent.trim(), btn);
+        });
+        a.parentElement.appendChild(btn);
+    });
+
+    renderFavorites();
 
     // Make each section header collapse its list
     document.querySelectorAll('.unit').forEach((unit) => {
