@@ -332,11 +332,6 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animated-q {
-    animation: none;
-  }
-}
 
 .nav-toggle {
   display: none;
