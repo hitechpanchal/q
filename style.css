@@ -315,12 +315,16 @@ body {
 
 @keyframes q-pulse {
   0%, 100% {
-    transform: scale(1);
+    transform: scale(1) rotate(0deg);
     text-shadow: 0 0 0 transparent;
   }
-  50% {
-    transform: scale(1.2);
-    text-shadow: 0 0 10px var(--accent-blue);
+  25% {
+    transform: scale(1.25) rotate(-8deg);
+    text-shadow: 0 0 14px var(--accent-blue);
+  }
+  75% {
+    transform: scale(1.25) rotate(8deg);
+    text-shadow: 0 0 14px var(--accent-blue);
   }
 }
 
