@@ -2,7 +2,15 @@
  * Q by Hitz - Interactive Logic
  */
 
+const VALID_THEMES = new Set([
+    'system', 'pure-white', 'zen', 'solarized-light', 'github-light',
+    'pure-black', 'dark', 'github-dark', 'one-dark-pro', 'dracula'
+]);
+
+const normalizeTheme = (theme) => (VALID_THEMES.has(theme) ? theme : 'system');
+
 const setTheme = (theme) => {
+    theme = normalizeTheme(theme);
     const html = document.documentElement;
     if (theme === 'system') {
         html.removeAttribute('data-theme');
@@ -56,10 +64,76 @@ const setFilterTab = (tab) => {
     filterThemes();
 };
 
+const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.addEventListener('scroll', () => {
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+    btn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement?.tagName !== 'INPUT') {
+        e.preventDefault();
+        document.getElementById('link-search')?.focus();
+    }
+    if (e.key === 'Escape') {
+        const toggle = document.getElementById('nav-toggle');
+        if (toggle) toggle.checked = false;
+        document.getElementById('link-search')?.blur();
+    }
+});
+
+const filterLinks = () => {
+    const query = (document.getElementById('link-search')?.value || '').toLowerCase().trim();
+    document.querySelectorAll('.unit').forEach((unit) => {
+        let visible = 0;
+        unit.querySelectorAll('li').forEach((item) => {
+            const match = !query || item.textContent.toLowerCase().includes(query);
+            item.style.display = match ? '' : 'none';
+            if (match) visible += 1;
+        });
+        unit.style.display = query && visible === 0 ? 'none' : '';
+    });
+};
+
 // Global Event Listeners
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
-    const theme = localStorage.getItem('theme') || 'system';
+    const theme = normalizeTheme(localStorage.getItem('theme') || 'system');
     setTheme(theme);
+
+    // Make each section header collapse its list
+    document.querySelectorAll('.unit').forEach((unit) => {
+        const header = unit.querySelector('h3');
+        if (!header) return;
+        header.style.cursor = 'pointer';
+        header.addEventListener('click', (e) => {
+            if (e.target.closest('.copy-links-btn')) return;
+            unit.classList.toggle('collapsed');
+        });
+
+        const btn = document.createElement('button');
+        btn.className = 'copy-links-btn';
+        btn.type = 'button';
+        btn.textContent = 'Copy';
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const links = Array.from(unit.querySelectorAll('a')).map((a) => a.href).join('\n');
+            navigator.clipboard?.writeText(links).then(() => {
+                btn.textContent = 'Copied';
+                setTimeout(() => (btn.textContent = 'Copy'), 1200);
+            });
+        });
+        header.appendChild(btn);
+    });
 
     // Close menu on brand click
     const navBrand = document.querySelector('.nav-brand');

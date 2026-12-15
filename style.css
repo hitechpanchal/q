@@ -65,17 +65,6 @@
   --sel-border: #010203 !important;
 }
 
-[data-theme="light"] {
-  --bg-color: #fdfcfb !important;
-  --text-primary: #2d3436 !important;
-  --accent-blue: #74b9ff !important;
-  --accent-yellow: #fab1a0 !important;
-  --header-color: #74b9ff !important;
-  --sel-bg: rgba(255, 255, 255, 0.95) !important;
-  --brand-color: #0055ff !important;
-  --sel-text: #2d3436 !important;
-  --sel-border: #74b9ff !important;
-}
 
 [data-theme="zen"] {
   --bg-color: #f4f1ea !important;
@@ -101,17 +90,6 @@
   --sel-border: #268bd2 !important;
 }
 
-[data-theme="forest-light"] {
-  --bg-color: #f1f3f0 !important;
-  --text-primary: #2d3e30 !important;
-  --accent-blue: #7ba28a !important;
-  --accent-yellow: #9a8a78 !important;
-  --header-color: #7ba28a !important;
-  --sel-bg: rgba(241, 243, 240, 0.98) !important;
-  --brand-color: #2d3e30 !important;
-  --sel-text: #2d3e30 !important;
-  --sel-border: #7ba28a !important;
-}
 
 [data-theme="github-light"] {
   --bg-color: #dddddd !important;
@@ -125,64 +103,15 @@
   --sel-border: #0366d6 !important;
 }
 
-[data-theme="quiet-light"] {
-  --bg-color: #f5f5f5 !important;
-  --text-primary: #333333 !important;
-  --accent-blue: #705697 !important;
-  --accent-yellow: #a37561 !important;
-  --header-color: #705697 !important;
-  --sel-bg: rgba(255, 255, 255, 0.98) !important;
-  --brand-color: #705697 !important;
-  --sel-text: #705697 !important;
-  --sel-border: #705697 !important;
-}
 
-[data-theme="kimbie-light"] {
-  --bg-color: #fbebd4 !important;
-  --text-primary: #84613d !important;
-  --accent-yellow: #dc3958 !important;
-  --header-color: #f06431 !important;
-  --sel-bg: rgba(132, 97, 61, 0.98) !important;
-  --brand-color: #f06431 !important;
-  --sel-text: #fbebd4 !important;
-  --sel-border: #f06431 !important;
-}
 
-[data-theme="monokai-light"] {
-  --bg-color: #fafafa !important;
-  --text-primary: #272822 !important;
-  --accent-blue: #66d9ef !important;
-  --accent-yellow: #f92672 !important;
-  --header-color: #66d9ef !important;
-  --sel-bg: rgba(39, 40, 34, 0.98) !important;
-  --brand-color: #272822 !important;
-  --sel-text: #fafafa !important;
-  --sel-border: #f92672 !important;
-}
 
-[data-theme="red-light"] {
-  --bg-color: #fffafa !important;
-  --text-primary: #7d0000 !important;
-  --accent-blue: #ff4500 !important;
-  --accent-yellow: #cc3333 !important;
-  --header-color: #ff4500 !important;
-  --sel-bg: rgba(125, 0, 0, 0.98) !important;
-  --brand-color: #d63031 !important;
-  --sel-text: #fffafa !important;
-  --sel-border: #ff4500 !important;
-}
 
 /* Common Light Theme Defaults for Glass/Unit Elements */
 [data-theme="pure-white"],
-[data-theme="light"],
 [data-theme="zen"],
 [data-theme="solarized-light"],
-[data-theme="forest-light"],
-[data-theme="github-light"],
-[data-theme="quiet-light"],
-[data-theme="kimbie-light"],
-[data-theme="monokai-light"],
-[data-theme="red-light"] {
+[data-theme="github-light"] {
   --glass-border: rgba(0, 0, 0, 0.08) !important;
   --unit-bg: rgba(0, 0, 0, 0.04) !important;
   --accent-glow: rgba(0, 0, 0, 0.05) !important;
@@ -197,11 +126,6 @@
   --brand-color: #010203 !important;
 }
 
-[data-theme="light"] {
-  --bg-color: #fdfcfb !important;
-  --footer-bg: rgba(245, 240, 237, 0.95) !important;
-  --brand-color: #0984e3 !important;
-}
 
 [data-theme="zen"] {
   --bg-color: #f4f1ea !important;
@@ -215,11 +139,6 @@
   --brand-color: #268bd2 !important;
 }
 
-[data-theme="forest-light"] {
-  --bg-color: #f1f3f0 !important;
-  --footer-bg: rgba(226, 232, 225, 0.95) !important;
-  --brand-color: #2d3e30 !important;
-}
 
 [data-theme="github-light"] {
   --bg-color: #dddddd !important;
@@ -227,29 +146,9 @@
   --brand-color: #0366d6 !important;
 }
 
-[data-theme="quiet-light"] {
-  --bg-color: #f5f5f5 !important;
-  --footer-bg: rgba(229, 229, 229, 0.95) !important;
-  --brand-color: #705697 !important;
-}
 
-[data-theme="kimbie-light"] {
-  --bg-color: #fbebd4 !important;
-  --footer-bg: rgba(242, 224, 193, 0.95) !important;
-  --brand-color: #f06431 !important;
-}
 
-[data-theme="monokai-light"] {
-  --bg-color: #fafafa !important;
-  --footer-bg: rgba(240, 240, 240, 0.95) !important;
-  --brand-color: #272822 !important;
-}
 
-[data-theme="red-light"] {
-  --bg-color: #fffafa !important;
-  --footer-bg: rgba(255, 235, 235, 0.95) !important;
-  --brand-color: #d63031 !important;
-}
 
 /* --- DARK THEMES --- */
 [data-theme="pure-black"] {
@@ -277,41 +176,8 @@
   --sel-border: #006aff !important;
 }
 
-[data-theme="monokai"] {
-  --bg-color: #272822 !important;
-  --text-primary: #f8f8f2 !important;
-  --accent-yellow: #f92672 !important;
-  --header-color: #a6e22e !important;
-  --sel-bg: rgba(39, 40, 34, 0.98) !important;
-  --brand-color: #a6e22e !important;
-  --footer-bg: rgba(30, 31, 28, 0.95) !important;
-  --sel-text: #f8f8f2 !important;
-  --sel-border: #a6e22e !important;
-}
 
-[data-theme="solarized-dark"] {
-  --bg-color: #002b36 !important;
-  --text-primary: #839496 !important;
-  --accent-yellow: #b58900 !important;
-  --header-color: linear-gradient(180deg, #268bd2 0%, #b58900 100%) !important;
-  --sel-bg: rgba(7, 54, 66, 0.98) !important;
-  --brand-color: #268bd2 !important;
-  --footer-bg: rgba(0, 31, 39, 0.95) !important;
-  --sel-text: #839496 !important;
-  --sel-border: #268bd2 !important;
-}
 
-[data-theme="cyberpunk"] {
-  --bg-color: #0d0221 !important;
-  --text-primary: #00f0ff !important;
-  --accent-yellow: #fff01f !important;
-  --header-color: #00f0ff !important;
-  --sel-bg: rgba(13, 2, 33, 0.98) !important;
-  --brand-color: #ff00ff !important;
-  --footer-bg: rgba(5, 1, 14, 0.95) !important;
-  --sel-text: #00f0ff !important;
-  --sel-border: #ff00ff !important;
-}
 
 [data-theme="github-dark"] {
   --bg-color: #0d1117 !important;
@@ -349,89 +215,11 @@
   --sel-border: #ff79c6 !important;
 }
 
-[data-theme="night-owl"] {
-  --bg-color: #011627 !important;
-  --text-primary: #d6deeb !important;
-  --accent-yellow: #ecc48d !important;
-  --header-color: #82aaff !important;
-  --sel-bg: rgba(1, 22, 39, 0.98) !important;
-  --brand-color: #82aaff !important;
-  --footer-bg: rgba(1, 14, 26, 0.95) !important;
-  --sel-text: #d6deeb !important;
-  --sel-border: #82aaff !important;
-}
 
-[data-theme="cobalt2"] {
-  --bg-color: #193549 !important;
-  --text-primary: #dddddd !important;
-  --accent-yellow: #ffc600 !important;
-  --header-color: #0088ff !important;
-  --sel-bg: rgba(25, 53, 73, 0.98) !important;
-  --brand-color: #0088ff !important;
-  --footer-bg: rgba(18, 39, 54, 0.95) !important;
-  --sel-text: #dddddd !important;
-  --sel-border: #0088ff !important;
-}
 
-[data-theme="molten-lava"] {
-  --bg-color: #003049 !important;
-  --text-primary: #fdf0d5 !important;
-  --accent-blue: #669bbc !important;
-  --accent-yellow: #c1121f !important;
-  --header-color: linear-gradient(180deg, #780000 0%, #c1121f 100%) !important;
-  --brand-color: #c1121f !important;
-  --footer-bg: rgba(0, 48, 73, 0.95) !important;
-  --sel-bg: rgba(0, 30, 45, 0.98) !important;
-  --sel-text: #fdf0d5 !important;
-  --sel-border: #780000 !important;
-  --accent-glow: rgba(120, 0, 0, 0.4) !important;
-  --unit-bg: rgba(255, 240, 213, 0.05) !important;
-}
 
-[data-theme="earthy-forest"] {
-  --bg-color: #344e41 !important;
-  --text-primary: #dad7cd !important;
-  --accent-blue: #a3b18a !important;
-  --accent-yellow: #588157 !important;
-  --header-color: linear-gradient(180deg, #3a5a40 0%, #a3b18a 100%) !important;
-  --brand-color: #a3b18a !important;
-  --footer-bg: rgba(52, 78, 65, 0.95) !important;
-  --sel-bg: rgba(58, 90, 64, 0.98) !important;
-  --sel-text: #dad7cd !important;
-  --sel-border: #a3b18a !important;
-  --accent-glow: rgba(88, 129, 87, 0.3) !important;
-  --unit-bg: rgba(218, 215, 205, 0.05) !important;
-}
 
-[data-theme="earthy-forest-light"] {
-  --bg-color: #f4f3ef !important;
-  --text-primary: #344e41 !important;
-  --accent-blue: #588157 !important;
-  --accent-yellow: #a3b18a !important;
-  --header-color: linear-gradient(180deg, #588157 0%, #344e41 100%) !important;
-  --brand-color: #344e41 !important;
-  --footer-bg: rgba(212, 211, 205, 0.95) !important;
-  --sel-bg: rgba(173, 170, 158, 0.98) !important;
-  --sel-text: #344e41 !important;
-  --sel-border: #588157 !important;
-  --accent-glow: rgba(88, 129, 87, 0.2) !important;
-  --unit-bg: rgba(52, 78, 65, 0.05) !important;
-}
 
-[data-theme="coffee"] {
-  --bg-color: #f5ebe0 !important;
-  --text-primary: #503a2b !important;
-  --accent-blue: #7f5539 !important;
-  --accent-yellow: #9c6644 !important;
-  --header-color: linear-gradient(180deg, #7f5539 0%, #b08968 100%) !important;
-  --brand-color: #7f5539 !important;
-  --footer-bg: rgba(245, 235, 224, 0.95) !important;
-  --sel-bg: rgba(221, 184, 146, 0.98) !important;
-  --sel-text: #503a2b !important;
-  --sel-border: #7f5539 !important;
-  --accent-glow: rgba(127, 85, 57, 0.1) !important;
-  --unit-bg: rgba(176, 137, 104, 0.08) !important;
-}
 
 /* -------------------------------------------------------------------------- */
 /* 2. BASE STYLES                                                            */
@@ -895,4 +683,118 @@ a:hover {
   background: var(--sel-bg);
   color: var(--sel-text);
   box-shadow: 0 -15px 50px var(--accent-glow);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 6. REDUCED MOTION                                                          */
+/* -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 7. LINK SEARCH                                                             */
+/* -------------------------------------------------------------------------- */
+.link-search {
+  width: 95%;
+  max-width: 2000px;
+  margin: 0 auto 10px;
+  padding: 0 20px;
+}
+
+.link-search input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--unit-bg);
+  color: var(--text-primary);
+  font-family: "Quicksand", sans-serif;
+  font-size: 1rem;
+}
+
+.link-search input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 8. COLLAPSIBLE SECTIONS                                                    */
+/* -------------------------------------------------------------------------- */
+.unit.collapsed .flex-container {
+  display: none;
+}
+
+.unit h3::after {
+  content: "−";
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.unit.collapsed h3::after {
+  content: "+";
+}
+
+/* -------------------------------------------------------------------------- */
+/* 9. BACK TO TOP                                                             */
+/* -------------------------------------------------------------------------- */
+#back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 90px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--unit-bg);
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  backdrop-filter: blur(10px);
+}
+
+.last-updated {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.6rem;
+  opacity: 0.7;
+}
+
+.copy-links-btn {
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 10. MOBILE LAYOUT                                                          */
+/* -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .nav-container {
+    padding: 10px 16px;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 12vw, 3rem);
+  }
 }

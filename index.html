@@ -4,11 +4,18 @@
     <title>Q by Hitz</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Q by Hitz: a curated collection of tools, books, and resources." />
+    <meta property="og:title" content="Q by Hitz" />
+    <meta property="og:description" content="A curated collection of tools, books, and resources." />
+    <meta property="og:type" content="website" />
     <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
     <script>
       (function () {
-        const theme = localStorage.getItem("theme") || "system";
+        const valid = new Set(['system','pure-white','zen','solarized-light','github-light','pure-black','dark','github-dark','one-dark-pro','dracula']);
+        let theme = localStorage.getItem("theme") || "system";
+        if (!valid.has(theme)) theme = "system";
         if (theme !== "system") {
           document.documentElement.setAttribute("data-theme", theme);
         }
@@ -23,7 +30,7 @@
         <div class="nav-brand">Q by hitechpanchal</div>
 
         <input type="checkbox" id="nav-toggle" class="nav-toggle" />
-        <label for="nav-toggle" class="nav-toggle-label">
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Open theme menu">
           <span></span>
           <span></span>
           <span></span>
@@ -88,15 +95,7 @@
                 <i class="fa-solid fa-sun"></i>
                 <span class="theme-name">Pure White</span>
               </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('light')"
-                data-theme-id="light"
-                data-theme-type="light"
-              >
-                <i class="fa-solid fa-cloud-sun"></i>
-                <span class="theme-name">Pastel</span>
-              </button>
+              
               <button
                 class="theme-card"
                 onclick="setTheme('zen')"
@@ -115,15 +114,7 @@
                 <i class="fa-solid fa-certificate"></i>
                 <span class="theme-name">Solarized</span>
               </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('forest-light')"
-                data-theme-id="forest-light"
-                data-theme-type="light"
-              >
-                <i class="fa-solid fa-tree"></i>
-                <span class="theme-name">Forest</span>
-              </button>
+              
               <button
                 class="theme-card"
                 onclick="setTheme('github-light')"
@@ -133,60 +124,12 @@
                 <i class="fa-brands fa-github"></i>
                 <span class="theme-name">GitHub</span>
               </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('quiet-light')"
-                data-theme-id="quiet-light"
-                data-theme-type="light"
-              >
-                <i class="fa-solid fa-moon"></i>
-                <span class="theme-name">Quiet</span>
-              </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('kimbie-light')"
-                data-theme-id="kimbie-light"
-                data-theme-type="light"
-              >
-                <i class="fa-solid fa-fingerprint"></i>
-                <span class="theme-name">Kimbie</span>
-              </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('monokai-light')"
-                data-theme-id="monokai-light"
-                data-theme-type="light"
-              >
-                <i class="fa-solid fa-code"></i>
-                <span class="theme-name">Monokai L</span>
-              </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('red-light')"
-                data-theme-id="red-light"
-                data-theme-type="light"
-              >
-                <i class="fa-solid fa-fire"></i>
-                <span class="theme-name">Red Light</span>
-              </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('earthy-forest-light')"
-                data-theme-id="earthy-forest-light"
-                data-theme-type="light"
-              >
-                <i class="fa-solid fa-leaf"></i>
-                <span class="theme-name">Forest Mist</span>
-              </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('coffee')"
-                data-theme-id="coffee"
-                data-theme-type="light"
-              >
-                <i class="fa-solid fa-mug-hot"></i>
-                <span class="theme-name">Coffee</span>
-              </button>
+              
+              
+              
+              
+              
+              
 
               <!-- DARK THEMES -->
               <button
@@ -207,33 +150,9 @@
                 <i class="fa-solid fa-bolt"></i>
                 <span class="theme-name">Theo Soti</span>
               </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('monokai')"
-                data-theme-id="monokai"
-                data-theme-type="dark"
-              >
-                <i class="fa-solid fa-terminal"></i>
-                <span class="theme-name">Monokai</span>
-              </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('solarized-dark')"
-                data-theme-id="solarized-dark"
-                data-theme-type="dark"
-              >
-                <i class="fa-solid fa-certificate"></i>
-                <span class="theme-name">Solarized D</span>
-              </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('cyberpunk')"
-                data-theme-id="cyberpunk"
-                data-theme-type="dark"
-              >
-                <i class="fa-solid fa-microchip"></i>
-                <span class="theme-name">Cyberneon</span>
-              </button>
+              
+              
+              
               <button
                 class="theme-card"
                 onclick="setTheme('github-dark')"
@@ -261,42 +180,10 @@
                 <i class="fa-solid fa-ghost"></i>
                 <span class="theme-name">Dracula</span>
               </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('night-owl')"
-                data-theme-id="night-owl"
-                data-theme-type="dark"
-              >
-                <i class="fa-solid fa-eye"></i>
-                <span class="theme-name">Night Owl</span>
-              </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('cobalt2')"
-                data-theme-id="cobalt2"
-                data-theme-type="dark"
-              >
-                <i class="fa-solid fa-gem"></i>
-                <span class="theme-name">Cobalt2</span>
-              </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('molten-lava')"
-                data-theme-id="molten-lava"
-                data-theme-type="dark"
-              >
-                <i class="fa-solid fa-volcano"></i>
-                <span class="theme-name">Molten Lava</span>
-              </button>
-              <button
-                class="theme-card"
-                onclick="setTheme('earthy-forest')"
-                data-theme-id="earthy-forest"
-                data-theme-type="dark"
-              >
-                <i class="fa-solid fa-tree"></i>
-                <span class="theme-name">Earthy Forest</span>
-              </button>
+              
+              
+              
+              
             </div>
           </div>
         </div>
@@ -304,43 +191,51 @@
     </nav>
 
     <h2>Q</h2>
+    <div class="link-search">
+      <input
+        type="search"
+        id="link-search"
+        placeholder="Search links..."
+        oninput="filterLinks()"
+      />
+    </div>
     <div class="container" id="content-container">
       <section class="unit" id="tools">
         <h3><i class="fa-solid fa-screwdriver-wrench"></i>Tools</h3>
         <div class="flex-container">
           <ol>
-            <li><a href="https://192.168.0.1" target="_blank">Router</a></li>
+            <li><a href="https://192.168.0.1" target="_blank" rel="noopener noreferrer">Router</a></li>
             <li>
-              <a href="https://open-slum.org/" target="_blank">Open-Slum</a>
+              <a href="https://open-slum.org/" target="_blank" rel="noopener noreferrer">Open-Slum</a>
             </li>
             <li>
               <a
                 href="https://expde.github.io/OpenDirectoryFinder/"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 >Open Directory Finder</a
               >
             </li>
             <li>
-              <a href="https://www.sordum.org/" target="_blank">Sordum</a>
+              <a href="https://www.sordum.org/" target="_blank" rel="noopener noreferrer">Sordum</a>
             </li>
             <li>
-              <a href="https://fmhy.net/" target="_blank"
+              <a href="https://fmhy.net/" target="_blank" rel="noopener noreferrer"
                 >FMHY(FreeMediaHeckYeah)</a
               >
             </li>
             <li>
-              <a href="https://alternativeto.net/" target="_blank"
+              <a href="https://alternativeto.net/" target="_blank" rel="noopener noreferrer"
                 >AlternativeTo</a
               >
             </li>
-            <li><a href="https://filepuma.com" target="_blank">FilePuma</a></li>
-            <li><a href="https://massgrave.dev/" target="_blank">MAS</a></li>
+            <li><a href="https://filepuma.com" target="_blank" rel="noopener noreferrer">FilePuma</a></li>
+            <li><a href="https://massgrave.dev/" target="_blank" rel="noopener noreferrer">MAS</a></li>
             <li>
-              <a href="https://www.fcportables.com/" target="_blank">FCPortables</a>
+              <a href="https://www.fcportables.com/" target="_blank" rel="noopener noreferrer">FCPortables</a>
             </li>
 
              <li>
-              <a href="https://www.filecatchers.com/" target="_blank">FileCatchers</a>
+              <a href="https://www.filecatchers.com/" target="_blank" rel="noopener noreferrer">FileCatchers</a>
             </li>
           </ol>
         </div>
@@ -351,22 +246,22 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="https://archive.org/" target="_blank">archiveORG</a>
+              <a href="https://archive.org/" target="_blank" rel="noopener noreferrer">archiveORG</a>
             </li>
             <li>
-              <a href="https://play.google.com/books/ebooks" target="_blank"
+              <a href="https://play.google.com/books/ebooks" target="_blank" rel="noopener noreferrer"
                 >googlePlayBooks</a
               >
             </li>
             <li>
-              <a href="https://www.mobileread.com/" target="_blank"
+              <a href="https://www.mobileread.com/" target="_blank" rel="noopener noreferrer"
                 >MobileRead</a
               >
             </li>
             <li>
               <a
                 href="https://www.globalgreyebooks.com/index.html"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 >Global Grey Books</a
               >
             </li>
@@ -379,31 +274,31 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="https://html-cleaner.com/" target="_blank"
+              <a href="https://html-cleaner.com/" target="_blank" rel="noopener noreferrer"
                 >HTML Cleaner</a
               >
             </li>
             <li>
-              <a href="https://html-cleaner.com/case-converter/" target="_blank"
+              <a href="https://html-cleaner.com/case-converter/" target="_blank" rel="noopener noreferrer"
                 >caseConvertor</a
               >
             </li>
             <li>
-              <a href="https://www.sordum.org/convertcase/" target="_blank"
+              <a href="https://www.sordum.org/convertcase/" target="_blank" rel="noopener noreferrer"
                 >sordiumCaseConvertor</a
               >
             </li>
             <li>
               <a
                 href="https://www.quackit.com/html/html_table_generator.cfm"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 >tableGenerator</a
               >
             </li>
             <li>
               <a
                 href="https://www.textfixer.com/html/convert-url-to-html-link.php"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 >urltoHtmlLinks</a
               >
             </li>
@@ -416,40 +311,40 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="http://forum.mobilism.org" target="_blank">mobilism</a>
+              <a href="http://forum.mobilism.org" target="_blank" rel="noopener noreferrer">mobilism</a>
             </li>
-            <li><a href="https://1lib.sk/" target="_blank">zLibrary</a></li>
+            <li><a href="https://1lib.sk/" target="_blank" rel="noopener noreferrer">zLibrary</a></li>
             <li>
-              <a href="https://libgen.la/index.php" target="_blank">Genesis</a>
+              <a href="https://libgen.la/index.php" target="_blank" rel="noopener noreferrer">Genesis</a>
             </li>
             <li>
-              <a href="https://annas-archive.gl/" target="_blank"
+              <a href="https://annas-archive.gl/" target="_blank" rel="noopener noreferrer"
                 >Anna's Archive</a
               >
             </li>
             <li>
-              <a href="https://sanet.st/full" target="_blank"
+              <a href="https://sanet.st/full" target="_blank" rel="noopener noreferrer"
                 >Sanet-SoftArchive</a
               >
             </li>
             <li>
-              <a href="https://audiobookbay.lu/" target="_blank"
+              <a href="https://audiobookbay.lu/" target="_blank" rel="noopener noreferrer"
                 >AudioBook Bay (ABB)</a
               >
             </li>
-            <li><a href="https://welib.org/" target="_blank">WeLib</a></li>
+            <li><a href="https://welib.org/" target="_blank" rel="noopener noreferrer">WeLib</a></li>
             <li>
-              <a href="https://exforums.com/" target="_blank">exForums</a>
+              <a href="https://exforums.com/" target="_blank" rel="noopener noreferrer">exForums</a>
             </li>
 
-            <li><a href="https://ebookbb.in/" target="_blank">ebookBB</a></li>
+            <li><a href="https://ebookbb.in/" target="_blank" rel="noopener noreferrer">ebookBB</a></li>
             <li>
-              <a href="https://ebook-hunter.org/" target="_blank"
+              <a href="https://ebook-hunter.org/" target="_blank" rel="noopener noreferrer"
                 >eBookHunter</a
               >
             </li>
             <li>
-              <a href="https://oceanofpdf.com/" target="_blank">OceanofPDF</a>
+              <a href="https://oceanofpdf.com/" target="_blank" rel="noopener noreferrer">OceanofPDF</a>
             </li>
           </ol>
         </div>
@@ -460,15 +355,15 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="https://readcomiconline.li/" target="_blank"
+              <a href="https://readcomiconline.li/" target="_blank" rel="noopener noreferrer"
                 >Read Comics Online</a
               >
             </li>
             <li>
-              <a href="https://comicsnake.com/" target="_blank">Comic Snake</a>
+              <a href="https://comicsnake.com/" target="_blank" rel="noopener noreferrer">Comic Snake</a>
             </li>
             <li>
-              <a href="https://getcomics.org/" target="_blank">Get Comics</a>
+              <a href="https://getcomics.org/" target="_blank" rel="noopener noreferrer">Get Comics</a>
             </li>
           </ol>
         </div>
@@ -479,37 +374,37 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="https://www.udemy.com/home/my-courses/" target="_blank"
+              <a href="https://www.udemy.com/home/my-courses/" target="_blank" rel="noopener noreferrer"
                 >Udemy</a
               >
             </li>
             <li>
-              <a href="https://www.theodinproject.com/dashboard" target="_blank"
+              <a href="https://www.theodinproject.com/dashboard" target="_blank" rel="noopener noreferrer"
                 >The Odin Project</a
               >
             </li>
             <li>
-              <a href="https://www.sololearn.com/learn" target="_blank"
+              <a href="https://www.sololearn.com/learn" target="_blank" rel="noopener noreferrer"
                 >soloLearn</a
               >
             </li>
             <li>
-              <a href="https://cs50.harvard.edu/x/" target="_blank">CS50x</a>
+              <a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener noreferrer">CS50x</a>
             </li>
             <li>
-              <a href="https://www.freecodecamp.org/learn" target="_blank"
+              <a href="https://www.freecodecamp.org/learn" target="_blank" rel="noopener noreferrer"
                 >FreeCodeCamp</a
               >
             </li>
             <li>
-              <a href="https://www.codecademy.com/" target="_blank"
+              <a href="https://www.codecademy.com/" target="_blank" rel="noopener noreferrer"
                 >Codecademy</a
               >
             </li>
             <li>
               <a
                 href="https://infyspringboard.onwingspan.com/web"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 >InfySpringBoard</a
               >
             </li>
@@ -522,23 +417,23 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="https://downloadly.ir" target="_blank">downloadlyIR</a>
+              <a href="https://downloadly.ir" target="_blank" rel="noopener noreferrer">downloadlyIR</a>
             </li>
             <li>
-              <a href="https://downloadlynet.ir/" target="_blank"
+              <a href="https://downloadlynet.ir/" target="_blank" rel="noopener noreferrer"
                 >downloadlyNET</a
               >
             </li>
             <li>
-              <a href="https://hacksnation.com/" target="_blank">HacksNation</a>
+              <a href="https://hacksnation.com/" target="_blank" rel="noopener noreferrer">HacksNation</a>
             </li>
             <li>
-              <a href="https://devcourseweb.com/tutorials/" target="_blank"
+              <a href="https://devcourseweb.com/tutorials/" target="_blank" rel="noopener noreferrer"
                 >devCourse</a
               >
             </li>
             <li>
-              <a href="https://freecourseweb.com/" target="_blank"
+              <a href="https://freecourseweb.com/" target="_blank" rel="noopener noreferrer"
                 >FreeCourseWeb</a
               >
             </li>
@@ -551,21 +446,21 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="https://www.photopea.com/" target="_blank">Photopea</a>
+              <a href="https://www.photopea.com/" target="_blank" rel="noopener noreferrer">Photopea</a>
             </li>
-            <li><a href="https://www.canva.com/" target="_blank">Canva</a></li>
+            <li><a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Canva</a></li>
             <li>
-              <a href="https://www.watermarkremover.io/upload" target="_blank"
+              <a href="https://www.watermarkremover.io/upload" target="_blank" rel="noopener noreferrer"
                 >watermarkRemover</a
               >
             </li>
             <li>
-              <a href="https://encycolorpedia.com/" target="_blank"
+              <a href="https://encycolorpedia.com/" target="_blank" rel="noopener noreferrer"
                 >encyColorpedia</a
               >
             </li>
             <li>
-              <a href="https://texteditor.com" target="_blank"
+              <a href="https://texteditor.com" target="_blank" rel="noopener noreferrer"
                 >ASCII Text Editor
               </a>
             </li>
@@ -578,7 +473,7 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="https://design.tutsplus.com" target="_blank"
+              <a href="https://design.tutsplus.com" target="_blank" rel="noopener noreferrer"
                 >envatoTut+</a
               >
             </li>
@@ -590,30 +485,29 @@
         <h3><i class="fa-solid fa-hard-drive"></i>Warez</h3>
         <div class="flex-container">
           <ol>
-            <li><a href="https://rsload.net" target="_blank">rsLoad(VPN)</a></li>
+            <li><a href="https://rsload.net" target="_blank" rel="noopener noreferrer">rsLoad(VPN)</a></li>
             <li>
-              <a href="https://lrepacks.net/" target="_blank">LREpacks</a>
+              <a href="https://lrepacks.net/" target="_blank" rel="noopener noreferrer">LREpacks</a>
             </li>
-            <li><a href="https://filecr.com/en/" target="_blank">fileCR</a></li>
+            <li><a href="https://filecr.com/en/" target="_blank" rel="noopener noreferrer">fileCR</a></li>
             <li>
-              <a href="https://pcprogs.net" target="_blank">PCPROGS(VPN)</a>
+              <a href="https://pcprogs.net" target="_blank" rel="noopener noreferrer">PCPROGS(VPN)</a>
             </li>
-             </li>
            
             <li>
-              <a href="https://downloaddevtools.com/en" target="_blank">DownloadDevTools</a>
+              <a href="https://downloaddevtools.com/en" target="_blank" rel="noopener noreferrer">DownloadDevTools</a>
             </li>
             <li>
-              <a href="https://w17.monkrus.ws/" target="_blank">m0nkrus</a>
+              <a href="https://w17.monkrus.ws/" target="_blank" rel="noopener noreferrer">m0nkrus</a>
             </li>
             
             <li>
-              <a href="https://uztracker.net/index.php" target="_blank"
+              <a href="https://uztracker.net/index.php" target="_blank" rel="noopener noreferrer"
                 >uZtracker</a
               >
             </li>
             <li>
-              <a href="https://getintopc.com/" target="_blank">getIntoPC</a>
+              <a href="https://getintopc.com/" target="_blank" rel="noopener noreferrer">getIntoPC</a>
             </li>
           </ol>
         </div>
@@ -623,7 +517,7 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="https://www.psdly.co.uk/" target="_blank">PSDLY</a>
+              <a href="https://www.psdly.co.uk/" target="_blank" rel="noopener noreferrer">PSDLY</a>
             </li>
           </ol>
         </div>
@@ -633,29 +527,29 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="https://download.ir/" target="_blank">downloadIR</a>
+              <a href="https://download.ir/" target="_blank" rel="noopener noreferrer">downloadIR</a>
             </li>
             <li>
-              <a href="https://p30download.ir/" target="_blank">p30Download</a>
+              <a href="https://p30download.ir/" target="_blank" rel="noopener noreferrer">p30Download</a>
             </li>
-            <li><a href="https://soft98.ir/" target="_blank">soft98</a></li>
+            <li><a href="https://soft98.ir/" target="_blank" rel="noopener noreferrer">soft98</a></li>
             <li>
-              <a href="https://www.downloadha.com/" target="_blank"
+              <a href="https://www.downloadha.com/" target="_blank" rel="noopener noreferrer"
                 >downloadHa</a
               >
             </li>
-            <li><a href="https://www.yasdl.com/" target="_blank">yasDl</a></li>
+            <li><a href="https://www.yasdl.com/" target="_blank" rel="noopener noreferrer">yasDl</a></li>
             <li>
-              <a href="https://www.sarzamindownload.com/" target="_blank"
+              <a href="https://www.sarzamindownload.com/" target="_blank" rel="noopener noreferrer"
                 >sarazAminDownload</a
               >
             </li>
             <li>
-              <a href="https://www.downloadsoftware.ir/" target="_blank"
+              <a href="https://www.downloadsoftware.ir/" target="_blank" rel="noopener noreferrer"
                 >downloadSoftware</a
               >
             </li>
-            <li><a href="https://patoghu.com/" target="_blank">patoghu</a></li>
+            <li><a href="https://patoghu.com/" target="_blank" rel="noopener noreferrer">patoghu</a></li>
           </ol>
         </div>
       </section>
@@ -665,12 +559,12 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="https://rutracker.org/" target="_blank">ruTracker</a>
+              <a href="https://rutracker.org/" target="_blank" rel="noopener noreferrer">ruTracker</a>
             </li>
-            <li><a href="https://1337x.to/" target="_blank">1333x</a></li>
-            <li><a href="https://ext.to/" target="_blank">EXT.TO</a></li>
-            <li><a href="https://therarbg.com/" target="_blank">RARBG</a></li>
-            <li><a href="https://yts.vg/" target="_blank">YTS</a></li>
+            <li><a href="https://1337x.to/" target="_blank" rel="noopener noreferrer">1333x</a></li>
+            <li><a href="https://ext.to/" target="_blank" rel="noopener noreferrer">EXT.TO</a></li>
+            <li><a href="https://therarbg.com/" target="_blank" rel="noopener noreferrer">RARBG</a></li>
+            <li><a href="https://yts.vg/" target="_blank" rel="noopener noreferrer">YTS</a></li>
           </ol>
         </div>
       </section>
@@ -680,12 +574,12 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="https://www.rockmods.net/" target="_blank"
+              <a href="https://www.rockmods.net/" target="_blank" rel="noopener noreferrer"
                 >RockBhaskar</a
               >
             </li>
             <li>
-              <a href="https://morphe-patches.software/" target="_blank"
+              <a href="https://morphe-patches.software/" target="_blank" rel="noopener noreferrer"
                 >Morphe Patches</a
               >
             </li>
@@ -698,7 +592,7 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="https://play.chessbase.com/en/" target="_blank"
+              <a href="https://play.chessbase.com/en/" target="_blank" rel="noopener noreferrer"
                 >ChessBase</a
               >
             </li>
@@ -711,11 +605,11 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="https://www.goodreads.com/" target="_blank">goodReads</a>
+              <a href="https://www.goodreads.com/" target="_blank" rel="noopener noreferrer">goodReads</a>
             </li>
-            <li><a href="https://vk.com/feed" target="_blank">VK</a></li>
+            <li><a href="https://vk.com/feed" target="_blank" rel="noopener noreferrer">VK</a></li>
             <li>
-              <a href="https://www.instagram.com" target="_blank">Instagram</a>
+              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
             </li>
           </ol>
         </div>
@@ -726,28 +620,30 @@
         <div class="flex-container">
           <ol>
             <li>
-              <a href="https://www.tunemymusic.com/" target="_blank"
+              <a href="https://www.tunemymusic.com/" target="_blank" rel="noopener noreferrer"
                 >TuneMyMusic</a
               >
             </li>
             <li>
-              <a href="https://en.loader.to/4/" target="_blank">Loader</a>
+              <a href="https://en.loader.to/4/" target="_blank" rel="noopener noreferrer">Loader</a>
             </li>
             <li>
-              <a href="https://spotidownloader.com/en14" target="_blank"
+              <a href="https://spotidownloader.com/en14" target="_blank" rel="noopener noreferrer"
                 >SpotiDownloader</a
               >
             </li>
             <li>
-              <a href="https://spotidown.co/" target="_blank">SpotiDown</a>
+              <a href="https://spotidown.co/" target="_blank" rel="noopener noreferrer">SpotiDown</a>
             </li>
             <li>
-              <a href="https://spotubedl.com/" target="_blank">SpoTubeDl</a>
+              <a href="https://spotubedl.com/" target="_blank" rel="noopener noreferrer">SpoTubeDl</a>
             </li>
           </ol>
         </div>
       </section>
     </div>
+
+    <button id="back-to-top" aria-label="Back to top" onclick="scrollToTop()">↑</button>
 
     <footer class="footer">
       <p>
@@ -757,13 +653,13 @@
             style="font-size: 32px; color: var(--accent-blue)"
           ></i>
         </a>
-        <a href="https://hitechpanchal.github.io/Profile/" target="_blank">
+        <a href="https://hitechpanchal.github.io/Profile/" target="_blank" rel="noopener noreferrer">
           <i
             class="fa-solid fa-id-card"
             style="font-size: 32px; color: var(--accent-yellow)"
           ></i>
         </a>
-        <a href="https://www.instagram.com/hitechpanchal/" target="_blank">
+        <a href="https://www.instagram.com/hitechpanchal/" target="_blank" rel="noopener noreferrer">
           <i
             class="fa-brands fa-instagram"
             style="font-size: 32px; color: var(--accent-blue)"
@@ -771,6 +667,8 @@
         </a>
         <br />
         created by: <span class="brand-lowercase">hitechPanchal</span>
+        <br />
+        <span class="last-updated">Last updated: December 2026</span>
       </p>
     </footer>
 
