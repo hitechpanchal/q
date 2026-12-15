@@ -308,42 +308,18 @@ body {
 
 .animated-q {
   display: inline-block;
-  animation: q-pulse 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: q-spin 4s linear infinite;
   transform-origin: center;
   text-transform: uppercase;
-  will-change: transform, color, text-shadow;
+  will-change: transform;
 }
 
-@keyframes q-pulse {
-  0% {
-    transform: scale(1) rotate(0deg);
-    color: var(--brand-color);
-    text-shadow: 0 0 0 transparent;
+@keyframes q-spin {
+  from {
+    transform: rotate(0deg);
   }
-  20% {
-    transform: scale(1.4) rotate(-12deg);
-    color: #ff6b6b;
-    text-shadow: 0 0 12px #ff6b6b;
-  }
-  40% {
-    transform: scale(1.2) rotate(0deg);
-    color: #feca57;
-    text-shadow: 0 0 12px #feca57;
-  }
-  60% {
-    transform: scale(1.4) rotate(12deg);
-    color: #48dbfb;
-    text-shadow: 0 0 12px #48dbfb;
-  }
-  80% {
-    transform: scale(1.2) rotate(0deg);
-    color: #a29bfe;
-    text-shadow: 0 0 12px #a29bfe;
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-    color: var(--brand-color);
-    text-shadow: 0 0 0 transparent;
+  to {
+    transform: rotate(360deg);
   }
 }
 
