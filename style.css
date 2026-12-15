@@ -558,6 +558,7 @@ h2 {
 
 .container {
   display: grid;
+  align-items: start;
   gap: 30px;
   width: 95%;
   max-width: 2000px;
