@@ -323,6 +323,22 @@ body {
   }
 }
 
+.pulsating-q {
+  display: inline-block;
+  animation: q-pulse 2s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+@keyframes q-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
 
 .nav-toggle {
   display: none;

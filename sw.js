@@ -1,4 +1,4 @@
-const CACHE = 'q-by-hitz-v4';
+const CACHE = 'q-by-hitz-v5';
 const ASSETS = ['./index.html', './style.css', './script.js', './manifest.json', './favicon.ico'];
 
 self.addEventListener('install', (event) => {
