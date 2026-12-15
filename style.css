@@ -310,6 +310,7 @@ body {
   display: inline-block;
   animation: q-pulse 2.5s ease-in-out infinite;
   transform-origin: center;
+  text-transform: uppercase;
 }
 
 @keyframes q-pulse {
