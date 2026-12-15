@@ -306,6 +306,29 @@ body {
   opacity: 0.8;
 }
 
+.animated-q {
+  display: inline-block;
+  animation: q-pulse 2.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes q-pulse {
+  0%, 100% {
+    transform: scale(1);
+    text-shadow: 0 0 0 transparent;
+  }
+  50% {
+    transform: scale(1.2);
+    text-shadow: 0 0 10px var(--accent-blue);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-q {
+    animation: none;
+  }
+}
+
 .nav-toggle {
   display: none;
 }
