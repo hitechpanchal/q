@@ -185,24 +185,9 @@ window.addEventListener('DOMContentLoaded', () => {
         const header = unit.querySelector('h3');
         if (!header) return;
         header.style.cursor = 'pointer';
-        header.addEventListener('click', (e) => {
-            if (e.target.closest('.copy-links-btn')) return;
+        header.addEventListener('click', () => {
             unit.classList.toggle('collapsed');
         });
-
-        const btn = document.createElement('button');
-        btn.className = 'copy-links-btn';
-        btn.type = 'button';
-        btn.textContent = 'Copy';
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const links = Array.from(unit.querySelectorAll('a')).map((a) => a.href).join('\n');
-            navigator.clipboard?.writeText(links).then(() => {
-                btn.textContent = 'Copied';
-                setTimeout(() => (btn.textContent = 'Copy'), 1200);
-            });
-        });
-        header.appendChild(btn);
     });
 
     // Close menu on brand click
