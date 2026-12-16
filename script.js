@@ -154,10 +154,8 @@ const toggleFavorite = (href, label, btn) => {
 const renderCustomCategories = () => {
     const container = document.getElementById('content-container');
     if (!container) return;
-    let data = { categories: [] };
-    try { data = JSON.parse(localStorage.getItem('q-custom-categories') || '{"categories":[]}'); }
-    catch (e) { return; }
-    data.categories.forEach((cat) => {
+    const cats = (window.CUSTOM_CATEGORIES || []);
+    cats.forEach((cat) => {
         const section = document.createElement('section');
         section.className = 'unit';
         const header = document.createElement('h3');

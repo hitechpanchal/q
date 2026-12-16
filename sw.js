@@ -1,5 +1,5 @@
-const CACHE = 'q-by-hitz-v8';
-const ASSETS = ['./index.html', './style.css', './script.js', './manifest.json', './favicon.ico'];
+const CACHE = 'q-by-hitz-v9';
+const ASSETS = ['./index.html', './style.css', './script.js', './categories.js', './manifest.json', './favicon.ico'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));
