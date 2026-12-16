@@ -151,6 +151,37 @@ const toggleFavorite = (href, label, btn) => {
     renderFavorites();
 };
 
+const renderCustomCategories = () => {
+    const container = document.getElementById('content-container');
+    if (!container) return;
+    let data = { categories: [] };
+    try { data = JSON.parse(localStorage.getItem('q-custom-categories') || '{"categories":[]}'); }
+    catch (e) { return; }
+    data.categories.forEach((cat) => {
+        const section = document.createElement('section');
+        section.className = 'unit';
+        const header = document.createElement('h3');
+        header.textContent = cat.name;
+        section.appendChild(header);
+        const flex = document.createElement('div');
+        flex.className = 'flex-container';
+        const ol = document.createElement('ol');
+        cat.links.forEach((link) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = link.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = link.label;
+            li.appendChild(a);
+            ol.appendChild(li);
+        });
+        flex.appendChild(ol);
+        section.appendChild(flex);
+        container.appendChild(section);
+    });
+};
+
 // Global Event Listeners
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -161,6 +192,8 @@ if ('serviceWorker' in navigator) {
 window.addEventListener('DOMContentLoaded', () => {
     const theme = normalizeTheme(localStorage.getItem('theme') || 'system');
     setTheme(theme);
+
+    renderCustomCategories();
 
     // Add star buttons to every link
     document.querySelectorAll('.unit a').forEach((a) => {

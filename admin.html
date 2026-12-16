@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Q by Hitz - Admin</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .admin-wrap { max-width: 800px; margin: 40px auto; padding: 20px; }
+      .admin-card { background: var(--unit-bg); border: 1px solid var(--glass-border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+      .admin-card h3 { margin-top: 0; }
+      .admin-row { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+      .admin-row input { flex: 1; min-width: 150px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--glass-border); background: var(--bg-color); color: var(--text-primary); }
+      .admin-btn { padding: 8px 16px; border-radius: 8px; border: 1px solid var(--glass-border); background: var(--accent-blue); color: #fff; cursor: pointer; font-weight: 600; }
+      .admin-btn:hover { opacity: 0.85; }
+      .admin-btn.danger { background: #e74c3c; }
+      .admin-list { list-style: none; padding: 0; margin: 0; }
+      .admin-list li { padding: 8px 0; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .admin-list li:last-child { border-bottom: none; }
+      .admin-cat { margin-bottom: 16px; }
+      .admin-cat h4 { margin: 0 0 8px; }
+      .admin-small { font-size: 0.8rem; opacity: 0.7; }
+      .admin-nav { margin-bottom: 20px; }
+      .admin-nav a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="admin-wrap">
+      <div class="admin-nav"><a href="index.html">&larr; Back to Q</a></div>
+      <h1>Q Admin</h1>
+      <p class="admin-small">Add categories and links. They are saved in your browser and shown on the main page.</p>
+
+      <div class="admin-card">
+        <h3>Add Category</h3>
+        <div class="admin-row">
+          <input type="text" id="cat-name" placeholder="Category name" />
+          <button class="admin-btn" onclick="addCategory()">Add</button>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h3>Add Link to Category</h3>
+        <div class="admin-row">
+          <select id="cat-select" style="padding:8px 10px;border-radius:8px;border:1px solid var(--glass-border);background:var(--bg-color);color:var(--text-primary);"></select>
+        </div>
+        <div class="admin-row">
+          <input type="text" id="link-label" placeholder="Link label" />
+          <input type="url" id="link-url" placeholder="https://..." />
+          <button class="admin-btn" onclick="addLink()">Add Link</button>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h3>Current Categories</h3>
+        <div id="cat-list"></div>
+      </div>
+
+      <div class="admin-card">
+        <h3>Export / Import</h3>
+        <div class="admin-row">
+          <button class="admin-btn" onclick="exportData()">Export JSON</button>
+          <button class="admin-btn" onclick="importData()">Import JSON</button>
+        </div>
+        <textarea id="json-area" rows="6" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--glass-border);background:var(--bg-color);color:var(--text-primary);font-family:monospace;font-size:0.8rem;"></textarea>
+      </div>
+    </div>
+
+    <script>
+      const STORAGE_KEY = 'q-custom-categories';
+
+      function getData() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"categories":[]}'); }
+        catch (e) { return { categories: [] }; }
+      }
+
+      function saveData(data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      }
+
+      function addCategory() {
+        const name = document.getElementById('cat-name').value.trim();
+        if (!name) return;
+        const data = getData();
+        if (data.categories.some((c) => c.name === name)) { alert('Category already exists'); return; }
+        data.categories.push({ name, links: [] });
+        saveData(data);
+        document.getElementById('cat-name').value = '';
+        render();
+      }
+
+      function addLink() {
+        const catName = document.getElementById('cat-select').value;
+        const label = document.getElementById('link-label').value.trim();
+        const url = document.getElementById('link-url').value.trim();
+        if (!catName || !label || !url) return;
+        const data = getData();
+        const cat = data.categories.find((c) => c.name === catName);
+        if (!cat) return;
+        cat.links.push({ label, url });
+        saveData(data);
+        document.getElementById('link-label').value = '';
+        document.getElementById('link-url').value = '';
+        render();
+      }
+
+      function deleteCategory(name) {
+        const data = getData();
+        data.categories = data.categories.filter((c) => c.name !== name);
+        saveData(data);
+        render();
+      }
+
+      function deleteLink(catName, idx) {
+        const data = getData();
+        const cat = data.categories.find((c) => c.name === catName);
+        if (!cat) return;
+        cat.links.splice(idx, 1);
+        saveData(data);
+        render();
+      }
+
+      function render() {
+        const data = getData();
+        const select = document.getElementById('cat-select');
+        select.innerHTML = '';
+        data.categories.forEach((c) => {
+          const opt = document.createElement('option');
+          opt.value = c.name;
+          opt.textContent = c.name;
+          select.appendChild(opt);
+        });
+
+        const container = document.getElementById('cat-list');
+        container.innerHTML = '';
+        if (data.categories.length === 0) {
+          container.innerHTML = '<p class="admin-small">No categories yet.</p>';
+          return;
+        }
+        data.categories.forEach((cat) => {
+          const div = document.createElement('div');
+          div.className = 'admin-cat';
+          div.innerHTML = '<h4>' + cat.name + ' <button class="admin-btn danger" style="font-size:0.7rem;padding:2px 8px;" onclick="deleteCategory(\'' + cat.name.replace(/'/g, "\\'") + '\')">Delete</button></h4>';
+          const ul = document.createElement('ul');
+          ul.className = 'admin-list';
+          cat.links.forEach((link, idx) => {
+            const li = document.createElement('li');
+            li.innerHTML = '<span>' + link.label + ' <span class="admin-small">(' + link.url + ')</span></span><button class="admin-btn danger" style="font-size:0.7rem;padding:2px 8px;" onclick="deleteLink(\'' + cat.name.replace(/'/g, "\\'") + '\',' + idx + ')">Remove</button>';
+            ul.appendChild(li);
+          });
+          if (cat.links.length === 0) {
+            ul.innerHTML = '<li class="admin-small">No links yet.</li>';
+          }
+          div.appendChild(ul);
+          container.appendChild(div);
+        });
+      }
+
+      function exportData() {
+        document.getElementById('json-area').value = JSON.stringify(getData(), null, 2);
+      }
+
+      function importData() {
+        try {
+          const data = JSON.parse(document.getElementById('json-area').value);
+          if (!data.categories) throw new Error('Invalid format');
+          saveData(data);
+          render();
+          alert('Imported successfully');
+        } catch (e) {
+          alert('Invalid JSON: ' + e.message);
+        }
+      }
+
+      render();
+    </script>
+  </body>
+</html>
