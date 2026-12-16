@@ -1,4 +1,4 @@
-const CACHE = 'q-by-hitz-v11';
+const CACHE = 'q-by-hitz-v12';
 const ASSETS = ['./index.html', './style.css', './script.js', './categories.js', './manifest.json', './favicon.ico'];
 
 self.addEventListener('install', (event) => {
@@ -15,6 +15,19 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+  const isDataFile = url.pathname.endsWith('/categories.js') || url.pathname.endsWith('categories.js');
+  if (isDataFile) {
+    // Network-first so newly pushed categories.js is always used when online.
+    event.respondWith(
+      fetch(event.request).then((response) => {
+        const copy = response.clone();
+        caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+        return response;
+      }).catch(() => caches.match(event.request))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request))
   );
