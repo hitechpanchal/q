@@ -180,6 +180,26 @@ const renderCustomCategories = () => {
     });
 };
 
+const applyExtraLinks = () => {
+    const extra = window.EXTRA_LINKS || {};
+    Object.keys(extra).forEach((catId) => {
+        const section = document.getElementById(catId);
+        if (!section) return;
+        const ol = section.querySelector('.flex-container ol');
+        if (!ol) return;
+        (extra[catId] || []).forEach((link) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = link.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = link.label;
+            li.appendChild(a);
+            ol.appendChild(li);
+        });
+    });
+};
+
 // Global Event Listeners
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -192,6 +212,7 @@ window.addEventListener('DOMContentLoaded', () => {
     setTheme(theme);
 
     renderCustomCategories();
+    applyExtraLinks();
 
     // Add star buttons to every link
     document.querySelectorAll('.unit a').forEach((a) => {
