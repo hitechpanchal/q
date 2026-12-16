@@ -25,7 +25,14 @@
     </style>
   </head>
   <body>
-    <div class="admin-wrap">
+    <div id="gate" style="max-width:400px;margin:80px auto;padding:30px;text-align:center;background:var(--unit-bg);border:1px solid var(--glass-border);border-radius:16px;">
+      <h2>Admin Access</h2>
+      <p style="opacity:0.7;font-size:0.9rem;">Enter password to continue.</p>
+      <input type="password" id="gate-pw" placeholder="Password" onkeydown="if(event.key==='Enter')checkPw()" style="padding:10px 12px;border-radius:8px;border:1px solid var(--glass-border);background:var(--bg-color);color:var(--text-primary);width:100%;margin:12px 0;" />
+      <button class="admin-btn" onclick="checkPw()" style="width:100%;">Enter</button>
+      <p id="gate-err" style="color:#e74c3c;font-size:0.85rem;margin-top:8px;display:none;">Wrong password.</p>
+    </div>
+    <div class="admin-wrap" id="admin-content" style="display:none;">
       <div class="admin-nav"><a href="index.html">&larr; Back to Q</a></div>
       <h1>Q Admin</h1>
       <p class="admin-small">Add categories and links. They are saved in your browser and shown on the main page.</p>
@@ -66,6 +73,23 @@
     </div>
 
     <script>
+      const ADMIN_PW = 'hitz';
+      function checkPw() {
+        const val = document.getElementById('gate-pw').value;
+        if (val === ADMIN_PW) {
+          sessionStorage.setItem('q-admin-auth', '1');
+          document.getElementById('gate').style.display = 'none';
+          document.getElementById('admin-content').style.display = '';
+        } else {
+          document.getElementById('gate-err').style.display = 'block';
+        }
+      }
+      // Auto-unlock if already authenticated this session
+      if (sessionStorage.getItem('q-admin-auth') === '1') {
+        document.getElementById('gate').style.display = 'none';
+        document.getElementById('admin-content').style.display = '';
+      }
+
       const STORAGE_KEY = 'q-custom-categories';
 
       function getData() {
