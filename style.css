@@ -324,7 +324,6 @@ body {
 }
 
 .pulsating-q {
-  display: inline-block;
   animation: q-pulse 2s ease-in-out infinite;
   transform-origin: center;
   will-change: transform;
